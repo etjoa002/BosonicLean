@@ -61,7 +61,7 @@ private theorem two_toReal_pos : (0 : ℝ) < (2 : ℝ≥0∞).toReal := by norm_
 /-- An alternating form is antisymmetric (Mathlib's `LinearMap.IsAlt.neg`, sides swapped). -/
 theorem isAlt_swap {σ : LinearMap.BilinForm ℝ V} (hσ : σ.IsAlt) (u w : V) :
     σ w u = -σ u w :=
-  (hσ.neg u w).symm
+  (LinearMap.IsAlt.neg hσ u w).symm
 
 theorem memlp_weylFun (σ : LinearMap.BilinForm ℝ V) (u : V) {f : V → ℂ}
     (hf : Memℓp f 2) : Memℓp (weylFun σ u f) 2 := by
@@ -76,7 +76,7 @@ theorem memlp_weylFun (σ : LinearMap.BilinForm ℝ V) (u : V) {f : V → ℂ}
 def weylLin (σ : LinearMap.BilinForm ℝ V) (u : V) : L2 V →ₗ[ℂ] L2 V where
   toFun f := ⟨weylFun σ u f, memlp_weylFun σ u f.2⟩
   map_add' f g := by
-    ext v; simp [weylFun, mul_add]; rfl
+    ext v; simp [weylFun, mul_add] <;> rfl
   map_smul' c f := by
     ext v; simp [weylFun]; ring
 

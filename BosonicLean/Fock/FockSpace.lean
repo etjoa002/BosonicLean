@@ -372,7 +372,10 @@ noncomputable def maxRealization (T : Module.End ℂ (FormalFock ι ℂ)) :
   toFun :=
     { toFun := fun ψ => ⟨(T (toFormal ψ)).coeff, ψ.2⟩
       map_add' := fun ψ φ => by ext n; simp [map_add]; rfl
-      map_smul' := fun c ψ => by ext n; simp [map_smul, Pi.smul_apply] }
+      map_smul' := fun c ψ => lp.ext <| funext fun n => by
+        change (T (toFormal (c • (ψ : FockSpace ι)))).coeff n = c • (T (toFormal ψ)).coeff n
+        rw [map_smul, map_smul]
+        rfl }
 
 theorem coe_maxRealization (T : Module.End ℂ (FormalFock ι ℂ)) (ψ : (maxRealization T).domain) :
     ⇑(maxRealization T ψ) = (T (toFormal ψ)).coeff := rfl

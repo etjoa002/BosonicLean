@@ -865,8 +865,7 @@ noncomputable def secondQuantUnitary [DecidableEq ι] (U : Matrix.unitaryGroup �
     (toFormal ψ)).coeff, memlp_secondQuant (star U) ψ⟩
   map_add' ψ φ := by
     ext n
-    simp [map_add]
-    rfl
+    simp [map_add] <;> rfl
   map_smul' c ψ := by
     ext n
     simp [map_smul]

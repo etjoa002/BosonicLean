@@ -90,7 +90,7 @@ lemma threeSiteShear_symplectic :
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
     fin_cases i <;> fin_cases j <;>
-    norm_num [threeSiteShear, threeSiteK, symplecticForm, Matrix.J,
+    norm_num [threeSiteShear, threeSiteK, symplecticForm, Matrix.J, Function.swap,
       Matrix.fromBlocks, Matrix.mul_apply, Matrix.one_apply,
       Fintype.sum_sum_type]
 

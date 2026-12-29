@@ -149,9 +149,9 @@ theorem map_weyl_mul (hσ : σ.IsAlt) (T : GaussianChannel σ) (u w : V) :
       Complex.exp (-T.dissipation u w / 2) • (T.map (wCCR σ u) * T.map (wCCR σ w)) := by
   rw [wCCR_mul hσ, map_smul, T.map_weyl, smul_smul, T.map_weyl, T.map_weyl, smul_mul_smul_comm,
     wCCR_mul hσ, smul_smul, smul_smul, map_add]
-  congr 1
+  refine congrArg₂ HSMul.hSMul ?_ ?_
   · simp only [dissipation_apply, map_add, LinearMap.add_apply, ← Complex.exp_add]
-    congr 1
+    refine congrArg Complex.exp ?_
     have hs : T.noise w u = T.noise u w := T.noise_isSymm.eq w u
     rw [hs]
     push_cast

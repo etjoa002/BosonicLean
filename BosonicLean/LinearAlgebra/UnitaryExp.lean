@@ -38,7 +38,11 @@ theorem exists_isHermitian_exp_eq (U : Matrix.unitaryGroup ι ℂ) :
   refine ⟨cfc (fun z : ℂ => (z.arg : ℂ)) (U : Matrix ι ι ℂ), IsSelfAdjoint.cfc_arg _, ?_⟩
   have hcont : ContinuousOn (fun z : ℂ => (z.arg : ℂ)) (spectrum ℂ (U : Matrix ι ι ℂ)) :=
     (Matrix.finite_spectrum _).continuousOn _
-  rw [← CFC.exp_eq_normedSpace_exp (𝕜 := ℂ), ← cfc_comp_smul .., ← cfc_comp' ..]
+  have hexp : Continuous fun z : ℂ => NormedSpace.exp (I • z) := by
+    rw [← exp_eq_exp_ℂ]
+    fun_prop
+  rw [← CFC.exp_eq_normedSpace_exp (𝕜 := ℂ), ← cfc_comp_smul ..,
+    ← cfc_comp' _ _ _ hexp.continuousOn hcont]
   conv_rhs => rw [← cfc_id' ℂ (U : Matrix ι ι ℂ)]
   refine cfc_congr fun y hy => ?_
   have hy₁ : ‖y‖ = 1 := spectrum.norm_eq_one_of_unitary U.2 hy

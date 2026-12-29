@@ -86,7 +86,8 @@ theorem channel_output (G ν γ : Matrix (PhaseIndex n) (PhaseIndex n) ℝ) :
         (symplecticForm n)ᵀ * ν * symplecticForm n := by
   have h := symplecticForm_mul_transpose_self n
   simp only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_add, Matrix.add_mul]
-  congr 1
+  refine congrArg (fun M : Matrix (PhaseIndex n) (PhaseIndex n) ℝ =>
+    M + (symplecticForm n)ᵀ * ν * symplecticForm n) ?_
   simp only [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc (symplecticForm n) (symplecticForm n)ᵀ, h, Matrix.one_mul,
     ← Matrix.mul_assoc (symplecticForm n) (symplecticForm n)ᵀ, h, Matrix.one_mul]
@@ -130,7 +131,7 @@ theorem isStateConditionC_iff_posSemidef (G ν : Matrix (PhaseIndex n) (PhaseInd
           (Matrix.toBilin' (symplecticForm n)).comp (Matrix.toLin' G) (Matrix.toLin' G)) ↔
       (ν.map Complex.ofReal + Complex.I •
         (symplecticForm n - Gᵀ * symplecticForm n * G).map Complex.ofReal).PosSemidef := by
-  rw [Matrix.toBilin'_comp, ← map_sub]
+  rw [Matrix.toLin'_apply', Matrix.toBilin'_comp, ← map_sub]
   constructor
   · intro h
     let e := Fintype.equivFin (PhaseIndex n)

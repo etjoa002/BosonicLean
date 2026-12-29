@@ -1116,9 +1116,9 @@ theorem displacement_matrixElement (α : ℂ) (m n : ℕ) :
   rw [hmn]
   push_cast
   have hf : ∀ k : ℕ, (k.factorial : ℂ) ≠ 0 := fun k => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
-  field_simp
   rw [← hjj]
-  ring
+  have hj0 := h0 j
+  field_simp
 
 end FockSpace
 

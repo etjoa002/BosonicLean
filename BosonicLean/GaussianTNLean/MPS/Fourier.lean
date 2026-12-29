@@ -1412,9 +1412,7 @@ private lemma outputCovariance_translationInvariant {N M : ℕ} [NeZero N]
   apply Complex.ofReal_injective
   rw [outputCovariance_reconstruction Γ hΓ hE,
     outputCovariance_reconstruction Γ hΓ hE]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro k _
+  refine congrArg (fun z : ℂ => (N : ℂ)⁻¹ * z) (Finset.sum_congr rfl fun k _ => ?_)
   have hp : star (predecessorPhase k) * predecessorPhase k = 1 := by
     rw [predecessorPhase_eq_stdAddChar, star_stdAddChar, neg_neg,
       ← AddChar.map_add_eq_mul]

@@ -74,9 +74,9 @@ theorem commute_weyl_rightWeyl (σ : LinearMap.BilinForm ℝ V) (hσ : σ.IsAlt)
   change phase σ u v * (phase (-σ) w (v + u) * f (v + u + w)) =
     phase (-σ) w v * (phase σ u (v + w) * f (v + w + u))
   rw [add_right_comm v w u, ← mul_assoc, ← mul_assoc]
-  congr 1
+  refine congrArg (fun z : ℂ => z * f (v + u + w)) ?_
   simp only [phase, ← Complex.exp_add]
-  congr 1
+  refine congrArg Complex.exp ?_
   simp only [map_add, LinearMap.neg_apply, hwu]
   push_cast
   ring

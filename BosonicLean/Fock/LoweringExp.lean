@@ -109,7 +109,7 @@ theorem coeff_exp_gen_one_of_vanish (L : R) (j : ι) {φ : FormalFock ι R}
     have h0 : sqrtC (n j).factorial ≠ 0 := sqrtC_ne_zero (Nat.factorial_pos _)
     have h1 := sqrtC_mul_self (n j).factorial
     field_simp
-    rw [sq, h1, div_self (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))]
+    rw [sq, h1]
   · intro k _ hk
     rw [coeff_lmul_create_pow]
     split_ifs with hkn

@@ -615,7 +615,10 @@ private theorem coeff_eq_zero_of_forall_sum_eq_zero {p : ℕ} (a : (ι →₀ �
     rw [MvPolynomial.eval_monomial, Finsupp.prod_fintype _ _ fun j => pow_zero _]
   have hc := congrArg (fun Q : MvPolynomial ι ℂ => Q.coeff n) hP
   simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at hc
-  rw [sum_ite_eq', ite_eq_left (mem_finsuppAntidiag_univ.2 hn)] at hc
+  first
+    | rw [sum_ite_eq'] at hc
+    | rw [sum_ite_eq] at hc
+  rw [ite_eq_left (mem_finsuppAntidiag_univ.2 hn)] at hc
   simpa using hc
 
 /-- The sector sums `Pₚ(w) = Σ_{|n| = p} w̄ⁿ ψ(n)/√(n!)` of the series in `z̄` (Lemma 3). -/

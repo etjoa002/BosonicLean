@@ -660,10 +660,9 @@ private lemma sparsePeriodicCoupling_transpose_mul {N : ℕ} (u : ℂ)
 
 private lemma finRotate_ne_self_of_three {N : ℕ} (hN : 3 ≤ N) (i : Fin N) :
     finRotate N i ≠ i := by
-  have hi : i ∈ (finRotate N).support := by
-    rw [support_finRotate_of_le (by omega : 2 ≤ N)]
-    exact Finset.mem_univ i
-  exact Equiv.Perm.mem_support.mp hi
+  refine Equiv.Perm.mem_support.mp ?_
+  rw [support_finRotate_of_le (by omega : 2 ≤ N)]
+  exact Finset.mem_univ i
 
 private lemma finRotate_two_ne_self_of_three {N : ℕ} (hN : 3 ≤ N)
     (i : Fin N) : finRotate N (finRotate N i) ≠ i := by

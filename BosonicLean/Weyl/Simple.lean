@@ -143,9 +143,7 @@ theorem conj_W (hσ : σ.IsAlt) (x v : V) :
     S.W x * S.W v * star (S.W x) = expNegI (σ x v) • S.W v := by
   rw [S.mul_comm_phase hσ, smul_mul_assoc, mul_assoc, (Unitary.mem_iff.1 (S.mem_unitary x)).2,
     mul_one, expNegI]
-  congr 2
-  push_cast
-  ring
+  congr 2 <;> (push_cast; ring)
 
 /-- The average `M_n^u(a) = (1/n) Σ_{k<n} W(ku) a W(ku)*`. -/
 def average (u : V) (n : ℕ) : A →ₗ[ℂ] A :=

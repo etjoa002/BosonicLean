@@ -707,8 +707,7 @@ theorem isGenerator_exp {T : E →L[ℂ] E} (hT : IsSelfAdjoint T) :
   · have := hd 0 ψ
     rw [zero_smul, NormedSpace.exp_zero, one_mul] at this
     convert this using 1
-    simp [hX]
-    rfl
+    simp [hX] <;> rfl
 
 
 /-! ### Theorem 3: analytic vectors with a common radius

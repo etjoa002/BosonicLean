@@ -703,7 +703,7 @@ theorem IsGaussianUnitary.moments {U : unitary (𝔹 n)}
     simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right, Complex.conj_ofReal,
       inner_vacuumQuadrature]
     conv_rhs => rw [← mem_symplecticGroup_iff.1 hU.1]
-    simp only [mul_apply, transpose_apply, Complex.ofReal_sum, Complex.ofReal_mul]
+    simp only [Matrix.mul_apply, transpose_apply, Complex.ofReal_sum, Complex.ofReal_mul]
     have e1 : ∀ x x₁, (S l x : ℂ) * ((S k x₁ : ℂ) *
         (((if x₁ = x then 1 else 0) + Complex.I * (symplecticForm n x₁ x : ℂ)) / 2)) =
         (if x₁ = x then (S k x₁ : ℂ) * (S l x : ℂ) / 2 else 0) +

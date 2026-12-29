@@ -73,10 +73,10 @@ def threeSiteWiredInt : Matrix (Fin 12) (Fin 12) ℤ :=
 
 theorem threeSiteWiringInputInt_eq :
     threeSiteWiringLiteralInt * threeSiteInputLiteralInt =
-      threeSiteWiringInputInt := by decide
+      threeSiteWiringInputInt := by decide +kernel
 
 theorem threeSiteWiredInt_eq :
     threeSiteWiringInputInt * threeSiteWiringLiteralInt.transpose =
-      threeSiteWiredInt := by decide
+      threeSiteWiredInt := by decide +kernel
 
 end Gaussian.MPS.Internal

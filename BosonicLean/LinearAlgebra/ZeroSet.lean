@@ -58,9 +58,9 @@ theorem ker_toLin'_eq_range_toLin'_transpose [Fintype ι] [Fintype μ] [Decidabl
   refine (Submodule.eq_of_le_of_finrank_eq hle ?_).symm
   have h1 := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' R)
   have h2 : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' Cᵀ)) = C.rank := by
-    rw [← Matrix.rank_transpose C, Matrix.rank, Matrix.toLin'_apply']
+    rw [← Matrix.rank_transpose C, ← Matrix.finrank_range_mulVecLin, Matrix.toLin'_apply']
   have h3 : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' R)) = R.rank := by
-    rw [Matrix.rank, Matrix.toLin'_apply']
+    rw [← Matrix.finrank_range_mulVecLin, Matrix.toLin'_apply']
   simp only [Module.finrank_fintype_fun_eq_card] at h1
   omega
 

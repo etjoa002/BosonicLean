@@ -216,9 +216,8 @@ theorem orderedSqueeze_expVecFormal (ζ z : ι → ℂ) :
         tensorVec fun j => gaussVec (-tanhPhase (ζ j) / 2) (z j / (Real.cosh ‖ζ j‖ : ℂ)) := by
   rw [orderedSqueeze, coeffExp_lowerSqueeze_expVecFormal, map_smul, secondQuant_expVecFormal,
     map_smul, raiseSqueeze_exp_expVecFormal, smul_smul]
-  congr 2
-  · congr 1
-    exact Finset.sum_congr rfl fun j _ => by ring
+  refine congrArg₂ (fun (a : ℂ) b => (_ * Complex.exp a) • tensorVec b) ?_ ?_
+  · exact Finset.sum_congr rfl fun j _ => by ring
   · funext j
     rw [coshInvDiag, Matrix.mulVec_diagonal]
     push_cast
@@ -588,8 +587,10 @@ private noncomputable def sqCLM (ζ : ι → ℂ) : FockSpace ι →L[ℂ] FockS
 /-- **Theorem 15(c)** for the isometry `S(ζ)`: `S(ζ) D(β) = D(L_ζ β) S(ζ)`. -/
 private theorem sqCLM_mul_displacement (ζ β : ι → ℂ) :
     sqCLM ζ * (displacement β : FockSpace ι →L[ℂ] FockSpace ι) =
-      (displacement (squeezeMap ζ β) : FockSpace ι →L[ℂ] FockSpace ι) * sqCLM ζ :=
-  ext_expVec fun z => ext_inner_expVec fun w => inner_sqIsometry_displacement ζ β w z
+      (displacement (squeezeMap ζ β) : FockSpace ι →L[ℂ] FockSpace ι) * sqCLM ζ := by
+  refine ext_expVec fun z => ext_inner_expVec fun w => ?_
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
+  exact inner_sqIsometry_displacement ζ β w z
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- `L_ζ L_{-ζ} = 1`. -/
@@ -968,12 +969,11 @@ theorem inner_squeeze_vacuum (ζ ζ' : ι → ℂ) :
       coeff_smul, smul_eq_mul, smul_eq_mul, map_mul, Complex.conj_ofReal]
     ring
   rw [(lp.hasSum_inner (𝕜 := ℂ) _ _).unique (by simpa only [RCLike.inner_apply'] using hT)]
-  congr 1
-  refine prod_congr rfl fun j _ => ?_
+  refine congrArg (fun z : ℂ => _ * z) (prod_congr rfl fun j _ => ?_)
   rw [(hasSum_conj_mul_coeff_gaussVec (by linarith [hκ (ζ j), hκ (ζ' j)]) 0 0).tsum_eq]
   simp only [map_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
     add_zero, NormedSpace.exp_zero, mul_one]
-  congr 1
+  refine congrArg centralBinomSeries ?_
   simp only [map_div₀, map_neg, map_ofNat]
   ring
 
@@ -987,7 +987,7 @@ theorem squeeze_add_of_disjoint {ζ ζ' : ι → ℂ} (h : ∀ j, ζ j = 0 ∨ �
     rw [star_squeeze_mul_displacement_mul, ← Unitary.coe_star, star_mul, MulMemClass.coe_mul,
       MulMemClass.coe_mul, e, Unitary.coe_star, Unitary.coe_star,
       star_squeeze_mul_displacement_mul, star_squeeze_mul_displacement_mul]
-    congr 2
+    refine congrArg (fun γ : ι → ℂ => (displacement γ : FockSpace ι →L[ℂ] FockSpace ι)) ?_
     funext j
     rcases h j with h | h <;> simp [squeezeMap, h]
   · rw [inner_vacuum_squeeze_vacuum, MulMemClass.coe_mul, mul_apply_eq_comp,

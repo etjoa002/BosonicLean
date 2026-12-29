@@ -27,8 +27,11 @@ namespace Gaussian
 
 theorem oneModeEmbed_inner (f g : OneModeDomain) :
     inner ℂ (oneModeEmbed f) (oneModeEmbed g) =
-      ∫ x : ℝ, inner ℂ (f x) (g x) :=
-  SchwartzMap.inner_toL2_toL2_eq f g
+      ∫ x : ℝ, inner ℂ (f x) (g x) := by
+  rw [MeasureTheory.L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [f.coeFn_toLp two_ne_zero volume, g.coeFn_toLp two_ne_zero volume] with x hf hg
+  rw [oneModeEmbed, SchwartzMap.toLpCLM_apply, SchwartzMap.toLpCLM_apply, hf, hg]
 
 theorem isVacuum_unique {s : ℝ} {ψ φ : OneModeState}
     (hψ : IsVacuum s ψ) (hφ : IsVacuum s φ) : ψ = φ := by

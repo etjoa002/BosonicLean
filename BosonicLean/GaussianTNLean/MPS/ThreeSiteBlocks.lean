@@ -77,7 +77,7 @@ lemma threeSiteLocalCovariance_eq_explicit :
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
     fin_cases i <;> fin_cases j <;>
-    norm_num [threeSiteLocalCovariance, threeSiteLocalExplicit,
+    norm_num [threeSiteLocalCovariance, threeSiteLocalExplicit, Function.swap,
       threeSiteLowerBlock, threeSiteShear, threeSiteK,
       Matrix.fromBlocks, Matrix.mul_apply, Matrix.one_apply,
       Fintype.sum_sum_type, Fin.sum_univ_succ]

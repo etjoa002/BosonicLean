@@ -939,7 +939,7 @@ theorem IsGaussianUnitary.exists_eq_oneMode
   refine ⟨c, β 0, ζ 0, θ₁ + θ₂, hc, ?_⟩
   rw [hβ0, hζ0, h, hθ12, ← rotation_mul, MulMemClass.coe_mul, secondQuantRep_mul_displacement,
     ← hβ, hΓ, hΓ]
-  congr 1
+  refine congrArg (fun A : FockSpace (Fin 1) →L[ℂ] FockSpace (Fin 1) => c • A) ?_
   have key : ∀ A B C E F : FockSpace (Fin 1) →L[ℂ] FockSpace (Fin 1), B * C = E * B →
       A * B * C * F = A * E * (B * F) := fun A B C E F hBC => by
     rw [mul_assoc A B C, hBC, ← mul_assoc A E B, mul_assoc (A * E) B F]
@@ -1100,7 +1100,8 @@ private theorem implementsQuadratures_displacement (α : Fin n → ℂ) :
       toFormal ((displacement α : FockSpace (Fin n) →L[ℂ] _) (φ' j + conj (α j) • ψ)) :=
     fun j => by rw [create_displacement α j (hφ' j), map_add, map_smul, map_add, map_smul]
   rw [quadrature_of_ladder _ _ hA hB k]
-  congr 2
+  refine congrArg (fun y => toFormal
+    ((displacement α : FockSpace (Fin n) →L[ℂ] FockSpace (Fin n)) y)) ?_
   refine toFormal_injective ?_
   have hone : (∑ l, ((1 : Matrix (PhaseIndex n) (PhaseIndex n) ℝ) k l : ℂ) • quadrature l :
       Module.End ℂ (FormalFock (Fin n) ℂ)) (toFormal ψ) = quadrature k (toFormal ψ) := by
@@ -1205,7 +1206,8 @@ private theorem implementsQuadratures_squeeze (ζ : Fin n → ℂ) :
             (Real.sinh ‖ζ j‖ : ℂ)) • φ j)) := fun j =>
     create_squeeze ζ j (hφ j) (hφ' j)
   rw [quadrature_of_ladder _ _ hA hB k]
-  congr 2
+  refine congrArg (fun y => toFormal
+    ((squeeze ζ : FockSpace (Fin n) →L[ℂ] FockSpace (Fin n)) y)) ?_
   refine toFormal_injective ?_
   rw [hχ, sum_smul_quadrature_apply, Pi.zero_apply, Complex.ofReal_zero, zero_smul, add_zero]
   -- `e^{iφ} sinh r = x + iy` with real `x, y`

@@ -2,6 +2,9 @@ name = "BosonicLean"
 version = "0.1.0"
 keywords = ["math", "quantum", "gaussian"]
 defaultTargets = ["BosonicLean"]
+# Mathlib asks its users for the module file format, which this library does not have yet. Without this line
+# Lake v4.37 repeats a warning for every import (a log of several GB).
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
@@ -12,7 +15,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0-rc1"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "BosonicLean"
